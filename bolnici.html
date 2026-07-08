@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Болници — Капачки за бъдеще</title>
+<meta name="description" content="Болниците в България, подпомогнати от инициативата „Капачки за бъдеще" — с локации в Google Maps и дарена медицинска апаратура." />
+<meta name="theme-color" content="#1E88E5" />
+<meta property="og:title" content="Болници — Капачки за бъдеще" />
+<meta property="og:description" content="Открий болниците, до които стигнахме заедно, и апаратурата, която дарихме." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="logo.jpg" />
+<link rel="icon" href="logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script defer src="assets/script.js"></script>
+<style>
+  .hosp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-top:1.5rem;}
+  .hosp-card{background:var(--card,#fff);border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(20,30,60,.08);display:flex;flex-direction:column;position:relative;transition:transform .25s ease, box-shadow .25s ease;border:1px solid var(--border,#e5e7eb);}
+  .hosp-card:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(20,30,60,.14);}
+  .hosp-map{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#eef3fb;}
+  .hosp-map iframe{width:100%;height:100%;border:0;display:block;filter:saturate(1.05);}
+  .hosp-badge{position:absolute;top:.85rem;right:.85rem;background:#16a34a;color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.06em;padding:.4rem .8rem;border-radius:999px;box-shadow:0 4px 12px rgba(22,163,74,.4);text-transform:uppercase;z-index:2;pointer-events:none;}
+  .hosp-year{position:absolute;top:.85rem;left:.85rem;background:rgba(15,23,42,.88);color:#fff;font-weight:700;font-size:.78rem;padding:.4rem .75rem;border-radius:10px;backdrop-filter:blur(4px);z-index:2;pointer-events:none;}
+  .hosp-body{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1;}
+  .hosp-city{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1E88E5;}
+  .hosp-name{font-size:1.15rem;font-weight:700;margin:0;line-height:1.3;color:var(--text,#0f172a);}
+  .hosp-donation{display:flex;align-items:flex-start;gap:.5rem;font-size:.92rem;line-height:1.5;color:var(--text-muted,#475569);}
+  .hosp-donation .ic{flex-shrink:0;color:#16a34a;font-weight:800;margin-top:.05rem;}
+  .hosp-gm{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:linear-gradient(135deg,#1E88E5,#42A5F5);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:.75rem 1rem;border-radius:12px;transition:transform .15s ease, box-shadow .15s ease;}
+  .hosp-gm:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,136,229,.35);}
+  .dark .hosp-card{background:#111827;border-color:#1f2937;}
+  .dark .hosp-name{color:#f1f5f9;}
+  .dark .hosp-donation{color:#cbd5e1;}
+  .info-banner{background:linear-gradient(135deg,rgba(30,136,229,.08),rgba(22,163,74,.08));border:1px solid rgba(30,136,229,.2);border-radius:16px;padding:1.1rem 1.3rem;margin-top:1.5rem;font-size:.95rem;line-height:1.55;color:var(--text-muted,#475569);}
+  .info-banner b{color:var(--text,#0f172a);}
+  .dark .info-banner b{color:#f1f5f9;}
+</style>
+</head>
+<body>
+
+<section class="hero" style="padding-bottom:2rem;">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="container" style="text-align:center;">
+    <span class="eyebrow eyebrow-heart"><img src="assets/heart.png" alt="" aria-hidden="true" /> Заедно постигнахме</span>
+    <h1>Болниците, до които стигнахме <span class="text-gradient">заедно</span></h1>
+    <p class="lead" style="max-width:760px;margin:1rem auto 0;">
+      От 2017 г. насам инициативата „Капачки за бъдеще" е подпомогнала <b>над 25 болници</b> в цяла България с животоспасяваща медицинска апаратура. По-долу са някои от най-значимите дарения от нашия архив — с точна локация в Google Maps.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="hosp-grid" id="hosp-grid"></div>
+    <div class="info-banner">
+      ℹ️ <b>Забележка:</b> Показаните тук болници са част от документираните дарения. Общият брой подпомогнати лечебни заведения е <b>над 25</b>, а списъкът се обновява с всяко ново дарение.
+    </div>
+  </div>
+</section>
+
+<script>
+const HOSPITALS = [
+  {name:'МБАЛ – Червен бряг', city:'Червен бряг', year:'2017', donation:'Кувьоз — първият кувьоз, закупен от кампанията', lat:43.2686, lon:24.1039},
+  {name:'МБАЛ – Ботевград', city:'Ботевград', year:'2018', donation:'Кувьоз', lat:42.9061, lon:23.7889},
+  {name:'МБАЛ – Чирпан', city:'Чирпан', year:'2018', donation:'Кувьоз', lat:42.2000, lon:25.3333},
+  {name:'МБАЛ – Кнежа', city:'Кнежа', year:'2019', donation:'Кувьоз', lat:43.5000, lon:24.0833},
+  {name:'МБАЛ – Дулово', city:'Дулово', year:'2019', donation:'Кувьоз / транспортен кувьоз', lat:43.8167, lon:27.1500},
+  {name:'МБАЛ – Нова Загора', city:'Нова Загора', year:'2019', donation:'Кувьоз', lat:42.4833, lon:26.0167},
+  {name:'МБАЛ „Св. Иван Рилски"', city:'Горна Оряховица', year:'2019', donation:'Кувьоз', lat:43.1281, lon:25.6961},
+  {name:'МБАЛ – Кнежа', city:'Кнежа', year:'2020', donation:'Използван дареният кувьоз за новородени', lat:43.5000, lon:24.0833},
+  {name:'УМБАЛ „Пловдив"', city:'Пловдив', year:'2021', donation:'Специализирана детска / неонатална линейка', lat:42.1354, lon:24.7453},
+  {name:'СБАЛ по детски болести „Проф. Иван Митев"', city:'София', year:'2022', donation:'Неонатална линейка за транспорт на критично болни деца', lat:42.6977, lon:23.3219},
+  {name:'УМБАЛ „Канев"', city:'Русе', year:'2022', donation:'Специализирана неонатална линейка', lat:43.8564, lon:25.9704},
+  {name:'МБАЛ „Д-р Атанас Дафовски"', city:'Кърджали', year:'2023', donation:'Кувьоз за недоносени новородени', lat:41.6339, lon:25.3667},
+  {name:'МБАЛ – Самоков', city:'Самоков', year:'2024', donation:'Кувьоз за неонатологичния сектор', lat:42.3378, lon:23.5556},
+  {name:'МБАЛ – Благоевград', city:'Благоевград', year:'2024', donation:'Медицинска апаратура за неонатология и детско отделение', lat:42.0170, lon:23.0942},
+  {name:'МБАЛ „Д-р Иван Селимински"', city:'Сливен', year:'2024', donation:'Инфузионна помпа, перфузор и кислородни палатки', lat:42.6817, lon:26.3156},
+  {name:'МБАЛ „Христо Ботев"', city:'Враца', year:'2025', donation:'Пациентски монитори за жизнени показатели', lat:43.2102, lon:23.5527},
+];
+
+function osmEmbed(lat, lon){
+  const d = 0.010;
+  const bbox = [lon-d, lat-d, lon+d, lat+d].map(v=>v.toFixed(5)).join(',');
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+}
+function gmapsUrl(h){
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.name + ', ' + h.city + ', България');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.getElementById('hosp-grid').innerHTML = HOSPITALS.map(h=>`
+  <article class="hosp-card">
+    <div class="hosp-map">
+      <span class="hosp-year">🗓 ${esc(h.year)}</span>
+      <span class="hosp-badge">Дарено</span>
+      <iframe loading="lazy" src="${osmEmbed(h.lat, h.lon)}" title="Карта — ${esc(h.name)}, ${esc(h.city)}"></iframe>
+    </div>
+    <div class="hosp-body">
+      <div class="hosp-city">📍 ${esc(h.city)}</div>
+      <h3 class="hosp-name">${esc(h.name)}</h3>
+      <div class="hosp-donation"><span class="ic">✓</span><span>${esc(h.donation)}</span></div>
+      <a class="hosp-gm" href="${gmapsUrl(h)}" target="_blank" rel="noopener">🗺 Отвори в Google Maps ↗</a>
+    </div>
+  </article>
+`).join('');
+</script>
+
+</body>
+</html>

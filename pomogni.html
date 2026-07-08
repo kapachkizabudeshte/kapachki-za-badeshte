@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Как да помогна — Капачки за бъдеще</title>
+<meta name="description" content="Открий как можеш да помогнеш на инициативата — събирай капачки, стани доброволец, организирай пункт или дари." />
+<meta property="og:title" content="Как да помогна — Капачки за бъдеще" />
+<meta property="og:description" content="Има място за всеки. Виж как да се включиш днес." />
+<meta property="og:image" content="logo.jpg" />
+<link rel="icon" href="logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script defer src="assets/script.js"></script>
+</head>
+<body class="page-pomogni">
+
+<section class="page-hero">
+  <img class="heart-watermark" src="assets/heart.png" alt="" aria-hidden="true" style="width:340px;height:auto;top:-40px;right:-60px;" />
+  <img class="heart-watermark" src="assets/heart.png" alt="" aria-hidden="true" style="width:260px;height:auto;bottom:-40px;left:-40px;transform:rotate(-15deg);" />
+  <div class="container">
+    <span class="eyebrow">Помогни</span>
+    <h1>Как можеш да <span class="text-gradient">помогнеш</span></h1>
+    <p>Има място за всеки — независимо колко време или ресурси имаш. Избери своя път да подкрепиш каузата.</p>
+  </div>
+</section>
+
+<section style="padding-top:2rem;">
+  <div class="container">
+    <div class="grid grid-4">
+      <div class="card reveal">
+        <div class="card-icon success">♻</div>
+        <h3>Събирай капачки</h3>
+        <p>Започни у дома или в офиса. Всяка капачка има значение.</p>
+        <a href="#tips" class="arrow">Какви капачки се приемат →</a>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon success">🤝</div>
+        <h3>Стани доброволец</h3>
+        <p>Помогни в кампании, събития и логистика на инициативата.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon success">📍</div>
+        <h3>Организирай пункт</h3>
+        <p>Стани домакин на пункт в твоето училище, фирма или квартал.</p>
+        <a href="#map" class="arrow">Виж картата →</a>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon success">💛</div>
+        <h3>Дари финансово</h3>
+        <p>Финансова подкрепа за логистика, транспорт и апаратура.</p>
+        <a href="#dari" class="arrow">Банкови детайли →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tips" class="bg-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="heart-mark md float" aria-hidden="true"><img src="assets/heart.png" alt="" /></div>
+      <span class="eyebrow">Полезно</span>
+      <h2>Какви капачки се приемат</h2>
+      <p>Кратък наръчник как да подготвиш капачките си, преди да ги предадеш.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-icon">✓</div>
+        <h3>Приемаме</h3>
+        <p>Пластмасови капачки от бутилки за вода, безалкохолни напитки, мляко, олио и почистващи препарати.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">✗</div>
+        <h3>Не приемаме</h3>
+        <p>Метални капачки, капачки с гумени уплътнения, стъклени тапи и капачки, съдържащи остатъци от съдържание.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">💧</div>
+        <h3>Подготовка</h3>
+        <p>Изплакни и подсуши капачките, преди да ги съхраниш. Не е нужно да отделяш по цвят.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="heart-mark md float" aria-hidden="true"><img src="assets/heart.png" alt="" /></div>
+      <span class="eyebrow">Карта</span>
+      <h2>Пунктове за събиране в България</h2>
+      <p>Намери най-близкия пункт до теб. Примерни локации за целите на демонстрацията.</p>
+    </div>
+    <div class="map-wrap">
+      <div class="card" style="padding:1.25rem;">
+        <div class="map-canvas" id="map-canvas">
+          <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;">
+            <path d="M8,55 Q6,42 14,32 Q22,24 34,22 Q48,16 60,20 Q75,18 88,28 Q96,38 92,52 Q90,66 78,74 Q66,82 52,80 Q38,84 26,78 Q14,72 10,64 Z"
+              fill="rgba(30,136,229,0.12)" stroke="rgba(30,136,229,0.4)" stroke-width="0.6" />
+          </svg>
+        </div>
+      </div>
+      <div class="card reveal" id="point-info"></div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const points = [
+    { city: 'София', addr: 'бул. Витоша 45', hours: 'Пон–Пет 09:00–18:00', phone: '0888 000 001', x: 30, y: 62 },
+    { city: 'Пловдив', addr: 'ул. Главна 12', hours: 'Пон–Съб 10:00–19:00', phone: '0888 000 002', x: 47, y: 68 },
+    { city: 'Варна', addr: 'бул. Приморски 88', hours: 'Пон–Пет 09:00–17:00', phone: '0888 000 003', x: 82, y: 40 },
+    { city: 'Бургас', addr: 'ул. Александровска 24', hours: 'Пон–Пет 09:00–18:00', phone: '0888 000 004', x: 78, y: 62 },
+    { city: 'Русе', addr: 'пл. Свобода 5', hours: 'Пон–Пет 09:00–17:00', phone: '0888 000 005', x: 60, y: 22 },
+    { city: 'Стара Загора', addr: 'ул. Цар Симеон 40', hours: 'Пон–Съб 09:00–18:00', phone: '0888 000 006', x: 58, y: 58 },
+  ];
+  let active = 0;
+  function drawPins() {
+    const canvas = document.getElementById('map-canvas');
+    canvas.querySelectorAll('.map-pin').forEach(p => p.remove());
+    points.forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'map-pin' + (i === active ? ' active' : '');
+      btn.style.left = p.x + '%'; btn.style.top = p.y + '%';
+      btn.innerHTML = `📍<span class="label">${p.city}</span>`;
+      btn.onclick = () => { active = i; drawPins(); renderInfo(); };
+      canvas.appendChild(btn);
+    });
+  }
+  function renderInfo() {
+    const p = points[active];
+    document.getElementById('point-info').innerHTML = `
+      <span class="eyebrow">📍 Пункт</span>
+      <h3 style="font-size:2rem;">${p.city}</h3>
+      <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.75rem;font-size:.92rem;">
+        <div>📍 ${p.addr}</div>
+        <div>🕒 ${p.hours}</div>
+        <div>📞 <a href="tel:${p.phone.replace(/\s/g,'')}" style="color:var(--brand);">${p.phone}</a></div>
+      </div>
+      <div class="point-list">
+        ${points.map((pt, i) => `<button class="${i===active?'active':''}" onclick="active=${i};drawPins();renderInfo();">${pt.city}</button>`).join('')}
+      </div>`;
+  }
+  window.drawPins = drawPins; window.renderInfo = renderInfo;
+  document.addEventListener('DOMContentLoaded', () => { drawPins(); renderInfo(); });
+</script>
+
+</body>
+</html>

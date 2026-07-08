@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Галерия — Капачки за бъдеще</title>
+<meta name="description" content="Моменти от кампании, доброволчески събития и болниците, до които достигна помощта на Капачки за бъдеще." />
+<meta property="og:title" content="Галерия — Капачки за бъдеще" />
+<meta property="og:description" content="Снимки от каузата и болниците, които подпомогнахме." />
+<meta property="og:image" content="logo.jpg" />
+<link rel="icon" href="logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script defer src="assets/script.js"></script>
+</head>
+<body class="page-galeriya">
+
+<section class="page-hero">
+  <img class="heart-watermark" src="assets/heart.png" alt="" aria-hidden="true" style="width:340px;height:auto;top:-40px;right:-60px;" />
+  <img class="heart-watermark" src="assets/heart.png" alt="" aria-hidden="true" style="width:260px;height:auto;bottom:-40px;left:-40px;transform:rotate(-15deg);" />
+  <div class="container">
+    <span class="eyebrow">Галерия</span>
+    <h1>Моменти от <span class="text-gradient">каузата</span></h1>
+    <p>Снимки от кампании, пунктове и болници, до които достигна помощта.</p>
+    <p style="margin-top:.5rem;font-size:.95rem;color:var(--text-muted);"><b>Главно лице на кампанията:</b> Лазар Радков</p>
+    <div class="thumb-strip" aria-hidden="true">
+      <span style="background-image:url('assets/gallery/FB_IMG_1783318623548.jpg')"></span>
+      <span style="background-image:url('assets/gallery/FB_IMG_1783318578487.jpg')"></span>
+      <span style="background-image:url('assets/gallery/FB_IMG_1783318672716.jpg')"></span>
+      <span style="background-image:url('assets/gallery/FB_IMG_1783319115362.jpg')"></span>
+      <span style="background-image:url('assets/gallery/FB_IMG_1783318742599.jpg')"></span>
+      <span style="background-image:url('assets/gallery/FB_IMG_1783318645686.jpg')"></span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:2rem;">
+  <div class="container">
+    <div class="gallery" id="gallery">
+      <button type="button" class="item big reveal" data-idx="0"><img loading="lazy" src="assets/gallery/FB_IMG_1783318623548.jpg" alt="Доброволец на площад Независимост с капачки" /></button>
+      <button type="button" class="item reveal" data-idx="1"><img loading="lazy" src="assets/gallery/FB_IMG_1783318578487.jpg" alt="Две деца доброволци с бутилки капачки" /></button>
+      <button type="button" class="item reveal" data-idx="2"><img loading="lazy" src="assets/gallery/FB_IMG_1783318672716.jpg" alt="Деца от детска градина около сърце от капачки" /></button>
+      <button type="button" class="item reveal" data-idx="3"><img loading="lazy" src="assets/gallery/FB_IMG_1783319115362.jpg" alt="Дарен пациентен монитор за болница" /></button>
+      <button type="button" class="item reveal" data-idx="4"><img loading="lazy" src="assets/gallery/FB_IMG_1783318645686.jpg" alt="Организатор на инициативата" /></button>
+      <button type="button" class="item wide reveal" data-idx="5"><img loading="lazy" src="assets/gallery/FB_IMG_1783318742599.jpg" alt="Дарена линейка за спешна помощ на деца" /></button>
+      <button type="button" class="item reveal" data-idx="6"><img loading="lazy" src="assets/gallery/FB_IMG_1783318720131.jpg" alt="Кувьоз за новородено в неонатално отделение" /></button>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Преглед на снимка">
+      <button type="button" class="lightbox-close" aria-label="Затвори">✕</button>
+      <button type="button" class="lightbox-prev" aria-label="Предишна">‹</button>
+      <button type="button" class="lightbox-next" aria-label="Следваща">›</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+      (function () {
+        const gallery = document.getElementById('gallery');
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCap = document.getElementById('lightbox-caption');
+        const items = Array.from(gallery.querySelectorAll('.item')).map(b => ({
+          src: b.querySelector('img').src,
+          alt: b.querySelector('img').alt,
+        }));
+        let idx = 0;
+        function show(i) {
+          idx = (i + items.length) % items.length;
+          lbImg.src = items[idx].src;
+          lbImg.alt = items[idx].alt;
+          lbCap.textContent = items[idx].alt;
+        }
+        function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+        gallery.querySelectorAll('.item').forEach(b => b.addEventListener('click', () => open(+b.dataset.idx)));
+        lb.querySelector('.lightbox-close').addEventListener('click', close);
+        lb.querySelector('.lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+        lb.querySelector('.lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
+        lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+        document.addEventListener('keydown', (e) => {
+          if (!lb.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          if (e.key === 'ArrowLeft') show(idx - 1);
+          if (e.key === 'ArrowRight') show(idx + 1);
+        });
+      })();
+    </script>
+  </div>
+</section>
+
+
+</body>
+</html>
