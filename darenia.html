@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HD5FB463DD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HD5FB463DD');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xjol28489a");
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дарения — Капачки за бъдеще</title>
+<meta name="description" content="Подкрепи инициативата Капачки за бъдеще с финансово дарение по банков път към Фондация Лазар Радков." />
+<meta property="og:title" content="Дарения — Капачки за бъдеще" />
+<meta property="og:description" content="Финансова подкрепа за логистика, транспорт и медицинска апаратура." />
+<meta property="og:image" content="logo.jpg" />
+<link rel="icon" href="logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script defer src="assets/script.js"></script>
+</head>
+<body class="page-darenia">
+
+<section class="page-hero">
+  <img class="heart-watermark" src="assets/heart.png" alt="" aria-hidden="true" style="width:340px;height:auto;top:-40px;right:-60px;" />
+  <img class="heart-watermark" src="assets/heart.png" alt="" aria-hidden="true" style="width:260px;height:auto;bottom:-40px;left:-40px;transform:rotate(-15deg);" />
+  <div class="container">
+    <span class="eyebrow">Дарения</span>
+    <h1>Подкрепи каузата с <span class="text-gradient">финансово дарение</span></h1>
+    <p>Всяко дарение помага за логистиката, транспорта на капачки и закупуването на медицинска апаратура за българските болници.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid grid-2" style="align-items:stretch;">
+
+      <div class="card reveal" style="padding:2rem;">
+        <span class="eyebrow">Банкова сметка</span>
+        <h2 style="margin-top:.5rem;">Дари по банков път</h2>
+        <p>Използвай данните по-долу, за да направиш превод от твоята банка или онлайн банкиране.</p>
+
+        <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <div class="bank-row">
+            <div>
+              <small style="color:var(--muted);">Титуляр</small>
+              <div><b>Фондация Лазар Радков</b></div>
+            </div>
+          </div>
+
+          <div class="bank-row">
+            <div style="flex:1;min-width:0;">
+              <small style="color:var(--muted);">IBAN</small>
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;word-break:break-all;" id="iban-value">BG67UNCR70001523100818</div>
+            </div>
+            <button class="btn btn-primary copy-btn" data-copy="BG67UNCR70001523100818" type="button">Копирай</button>
+          </div>
+
+          <div class="bank-row">
+            <div style="flex:1;min-width:0;">
+              <small style="color:var(--muted);">BIC / SWIFT</small>
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;">UNCRBGSF</div>
+            </div>
+            <button class="btn btn-outline copy-btn" data-copy="UNCRBGSF" type="button">Копирай</button>
+          </div>
+
+          <div class="bank-row">
+            <div>
+              <small style="color:var(--muted);">Банка</small>
+              <div><b>UniCredit Bulbank</b></div>
+            </div>
+          </div>
+
+          <div class="bank-row">
+            <div>
+              <small style="color:var(--muted);">Основание за превод</small>
+              <div>Дарение за „Капачки за бъдеще"</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>Копирано в клипборда ✓</div>
+      </div>
+
+      <div class="card reveal" style="padding:2rem;">
+        <div class="heart-mark md" aria-hidden="true"><img src="assets/heart.png" alt="" /></div>
+        <h2 style="margin-top:1rem;">Защо дарението има значение</h2>
+        <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:.75rem;list-style:none;padding:0;">
+          <li>♥ Покриваме транспорта на събраните капачки до преработвателите.</li>
+          <li>♻ Поддържаме пунктовете и логистиката в цялата страна.</li>
+          <li>🏥 Дофинансираме закупуването на медицинска апаратура за болниците.</li>
+          <li>👥 Помагаме на училища и доброволци с материали и обучения.</li>
+        </ul>
+        <p style="margin-top:1.25rem;color:var(--muted);font-size:.9rem;">Благодарим ти! Всеки лев отива към каузата.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .bank-row{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.9rem 1rem;background:var(--soft,#f5f8ff);border-radius:12px;}
+  .copy-btn{white-space:nowrap;}
+  .copy-toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:#111;color:#fff;padding:.75rem 1.25rem;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:100;font-weight:600;}
+</style>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.copy-btn');
+    if (!btn) return;
+    const val = btn.getAttribute('data-copy');
+    try { await navigator.clipboard.writeText(val); }
+    catch { const ta=document.createElement('textarea'); ta.value=val; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    const toast = document.getElementById('copy-toast');
+    toast.hidden = false;
+    clearTimeout(window.__copyT);
+    window.__copyT = setTimeout(() => { toast.hidden = true; }, 1800);
+  });
+</script>
+
+</body>
+</html>

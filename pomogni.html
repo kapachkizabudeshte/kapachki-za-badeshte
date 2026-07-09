@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HD5FB463DD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HD5FB463DD');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xjol28489a");
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Как да помогна — Капачки за бъдеще</title>
@@ -12,7 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <link rel="stylesheet" href="assets/styles.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="assets/script.js"></script>
 </head>
 <body class="page-pomogni">
@@ -51,7 +69,7 @@
         <div class="card-icon success">💛</div>
         <h3>Дари финансово</h3>
         <p>Финансова подкрепа за логистика, транспорт и апаратура.</p>
-        <a href="#dari" class="arrow">Банкови детайли →</a>
+        <a href="darenia.html" class="arrow">Банкови детайли →</a>
       </div>
     </div>
   </div>
@@ -90,62 +108,140 @@
     <div class="section-head reveal">
       <div class="heart-mark md float" aria-hidden="true"><img src="assets/heart.png" alt="" /></div>
       <span class="eyebrow">Карта</span>
-      <h2>Пунктове за събиране в България</h2>
-      <p>Намери най-близкия пункт до теб. Примерни локации за целите на демонстрацията.</p>
+      <h2>Карта на пунктовете в България</h2>
+      <p>Знаеш място, където се събират капачки? Кликни върху картата, за да отбележиш пункт — добави име на мястото и град. Отбелязаните пунктове са публични и се виждат от всички посетители на сайта.</p>
     </div>
-    <div class="map-wrap">
-      <div class="card" style="padding:1.25rem;">
-        <div class="map-canvas" id="map-canvas">
-          <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;">
-            <path d="M8,55 Q6,42 14,32 Q22,24 34,22 Q48,16 60,20 Q75,18 88,28 Q96,38 92,52 Q90,66 78,74 Q66,82 52,80 Q38,84 26,78 Q14,72 10,64 Z"
-              fill="rgba(30,136,229,0.12)" stroke="rgba(30,136,229,0.4)" stroke-width="0.6" />
-          </svg>
-        </div>
+    <div class="card reveal" style="padding:1rem;">
+      <div id="bg-leaflet-map" style="width:100%;height:520px;border-radius:14px;overflow:hidden;"></div>
+      <div style="margin-top:1rem;font-size:.9rem;" class="muted">
+        <strong id="bg-points-count">0</strong> отбелязани пункта · Кликни върху картата, за да добавиш нов.
       </div>
-      <div class="card reveal" id="point-info"></div>
     </div>
   </div>
 </section>
 
-
 <script>
-  const points = [
-    { city: 'София', addr: 'бул. Витоша 45', hours: 'Пон–Пет 09:00–18:00', phone: '0888 000 001', x: 30, y: 62 },
-    { city: 'Пловдив', addr: 'ул. Главна 12', hours: 'Пон–Съб 10:00–19:00', phone: '0888 000 002', x: 47, y: 68 },
-    { city: 'Варна', addr: 'бул. Приморски 88', hours: 'Пон–Пет 09:00–17:00', phone: '0888 000 003', x: 82, y: 40 },
-    { city: 'Бургас', addr: 'ул. Александровска 24', hours: 'Пон–Пет 09:00–18:00', phone: '0888 000 004', x: 78, y: 62 },
-    { city: 'Русе', addr: 'пл. Свобода 5', hours: 'Пон–Пет 09:00–17:00', phone: '0888 000 005', x: 60, y: 22 },
-    { city: 'Стара Загора', addr: 'ул. Цар Симеон 40', hours: 'Пон–Съб 09:00–18:00', phone: '0888 000 006', x: 58, y: 58 },
-  ];
-  let active = 0;
-  function drawPins() {
-    const canvas = document.getElementById('map-canvas');
-    canvas.querySelectorAll('.map-pin').forEach(p => p.remove());
-    points.forEach((p, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'map-pin' + (i === active ? ' active' : '');
-      btn.style.left = p.x + '%'; btn.style.top = p.y + '%';
-      btn.innerHTML = `📍<span class="label">${p.city}</span>`;
-      btn.onclick = () => { active = i; drawPins(); renderInfo(); };
-      canvas.appendChild(btn);
-    });
-  }
-  function renderInfo() {
-    const p = points[active];
-    document.getElementById('point-info').innerHTML = `
-      <span class="eyebrow">📍 Пункт</span>
-      <h3 style="font-size:2rem;">${p.city}</h3>
-      <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.75rem;font-size:.92rem;">
-        <div>📍 ${p.addr}</div>
-        <div>🕒 ${p.hours}</div>
-        <div>📞 <a href="tel:${p.phone.replace(/\s/g,'')}" style="color:var(--brand);">${p.phone}</a></div>
-      </div>
-      <div class="point-list">
-        ${points.map((pt, i) => `<button class="${i===active?'active':''}" onclick="active=${i};drawPins();renderInfo();">${pt.city}</button>`).join('')}
-      </div>`;
-  }
-  window.drawPins = drawPins; window.renderInfo = renderInfo;
-  document.addEventListener('DOMContentLoaded', () => { drawPins(); renderInfo(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof L === 'undefined') return;
+
+    // === Lovable Cloud (Supabase) конфигурация ===
+    const SUPABASE_URL = 'https://sggydxjcfrtmzentoxwz.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNnZ3lkeGpjZnJ0bXplbnRveHd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MDQzNzQsImV4cCI6MjA5OTE4MDM3NH0.62yGpnaMrYOp5YU36jT2Ikv3Zb6YBveXtmkpzQSPulE';
+    const API = SUPABASE_URL + '/rest/v1/punktove';
+    const headers = {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json'
+    };
+
+    const bgBounds = [[41.235, 22.357], [44.215, 28.609]];
+    const map = L.map('bg-leaflet-map', {
+      scrollWheelZoom: true,
+      minZoom: 7,
+      maxBounds: bgBounds,
+      maxBoundsViscosity: 1.0
+    }).setView([42.7339, 25.4858], 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      minZoom: 7, maxZoom: 18, noWrap: true
+    }).addTo(map);
+
+    let points = [];
+    const markers = [];
+
+    function updateCount() {
+      const el = document.getElementById('bg-points-count');
+      if (el) el.textContent = points.length;
+    }
+    function esc(s){ return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function popupHtml(p) {
+      return `
+        <div style="min-width:200px;">
+          <strong style="font-size:1rem;">${esc(p.name)}</strong>
+          ${p.city ? `<div style="margin-top:.35rem;font-size:.85rem;">📍 ${esc(p.city)}</div>` : ''}
+          <div style="margin-top:.6rem;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener" style="color:var(--brand);font-size:.85rem;">Навигация ↗</a>
+          </div>
+        </div>`;
+    }
+
+    function addMarker(p) {
+      const m = L.marker([p.lat, p.lng]).addTo(map).bindPopup(popupHtml(p));
+      markers.push(m);
+    }
+
+    async function loadPoints() {
+      try {
+        const res = await fetch(API + '?select=*&order=created_at.desc', { headers });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        points = await res.json();
+        markers.forEach(mk => map.removeLayer(mk));
+        markers.length = 0;
+        points.forEach(addMarker);
+        updateCount();
+      } catch (err) {
+        console.error('Грешка при зареждане на пунктове:', err);
+      }
+    }
+
+    async function createPoint(p) {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { ...headers, 'Prefer': 'return=representation' },
+        body: JSON.stringify(p)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const rows = await res.json();
+      return rows[0];
+    }
+
+    function addFormPopup(lat, lng) {
+      const id = 'kzb-add-form-' + Date.now();
+      const html = `
+        <form id="${id}" style="min-width:220px;" data-lat="${lat}" data-lng="${lng}">
+          <strong style="display:block;margin-bottom:.5rem;font-size:1rem;">Добави пункт</strong>
+          <input type="text" name="name" placeholder="Име на място / адрес *" required style="width:100%;margin-bottom:.4rem;padding:.4rem .55rem;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box;" />
+          <input type="text" name="city" placeholder="Град *" required style="width:100%;margin-bottom:.6rem;padding:.4rem .55rem;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box;" />
+          <div style="display:flex;gap:.4rem;justify-content:flex-end;">
+            <button type="button" class="kzb-cancel" style="background:none;border:0;color:#666;cursor:pointer;font:inherit;padding:.35rem .6rem;">Отказ</button>
+            <button type="submit" class="kzb-submit" style="background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.4rem .85rem;cursor:pointer;font:inherit;">Добави</button>
+          </div>
+          <div class="kzb-err" style="display:none;margin-top:.4rem;color:#c62828;font-size:.8rem;"></div>
+        </form>`;
+      const popup = L.popup({ closeButton: true, autoPan: true, minWidth: 240 })
+        .setLatLng([lat, lng]).setContent(html).openOn(map);
+
+      const form = document.getElementById(id);
+      if (!form) return;
+      form.querySelector('.kzb-cancel').addEventListener('click', () => map.closePopup(popup));
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const name = form.querySelector('[name="name"]').value.trim();
+        const city = form.querySelector('[name="city"]').value.trim();
+        const errEl = form.querySelector('.kzb-err');
+        const btn = form.querySelector('.kzb-submit');
+        if (!name || !city) return;
+        btn.disabled = true; btn.textContent = 'Запазване...';
+        try {
+          const saved = await createPoint({ name, city, lat: Number(form.dataset.lat), lng: Number(form.dataset.lng) });
+          points.unshift(saved);
+          addMarker(saved);
+          updateCount();
+          map.closePopup(popup);
+        } catch (err) {
+          console.error(err);
+          errEl.textContent = 'Грешка при запазване. Опитай пак.';
+          errEl.style.display = 'block';
+          btn.disabled = false; btn.textContent = 'Добави';
+        }
+      });
+    }
+
+    map.on('click', (e) => addFormPopup(e.latlng.lat, e.latlng.lng));
+    setTimeout(() => map.invalidateSize(), 200);
+    loadPoints();
+  });
 </script>
 
 </body>

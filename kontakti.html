@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HD5FB463DD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HD5FB463DD');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xjol28489a");
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Контакти — Капачки за бъдеще</title>
@@ -31,7 +47,20 @@
 <section style="padding-top:2rem;">
   <div class="container">
     <div class="form-grid">
-      <form id="volunteer" class="form-card reveal" onsubmit="return submitForm(event)">
+      <form
+        id="contactForm"
+        class="form-card reveal"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        netlify
+        onsubmit="return submitForm(event)"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p style="display:none;">
+          <label>Не попълвай: <input name="bot-field" /></label>
+        </p>
         <div class="row">
           <div class="field">
             <label for="name">Име</label>
@@ -43,26 +72,17 @@
           </div>
         </div>
         <div class="field">
-          <label for="phone">Телефон</label>
-          <input id="phone" name="phone" type="tel" maxlength="30" placeholder="+359 88 123 4567" />
-        </div>
-        <div class="field">
-          <label for="subject">Тема на запитването</label>
-          <select id="subject" name="subject" required style="padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;font:inherit;background:var(--surface);color:inherit;width:100%;">
-            <option value="Общ въпрос">Общ въпрос</option>
-            <option value="Искам да стана доброволец">Искам да стана доброволец</option>
-            <option value="Корпоративно партньорство">Корпоративно партньорство</option>
-            <option value="Медии и интервюта">Медии и интервюта</option>
-          </select>
+          <label for="subject">Тема</label>
+          <input id="subject" name="subject" required maxlength="150" placeholder="Тема на съобщението" />
         </div>
         <div class="field">
           <label for="msg">Съобщение</label>
-          <textarea id="msg" name="message" required maxlength="1000" rows="5" placeholder="Разкажи ни как искаш да помогнеш..."></textarea>
+          <textarea id="msg" name="message" required minlength="10" maxlength="1000" rows="5" placeholder="Разкажи ни как искаш да помогнеш..."></textarea>
         </div>
-        <button type="submit" id="sendBtn" class="btn btn-primary" style="width:100%;justify-content:center;">Изпрати съобщение ✉️</button>
+        <button type="submit" id="sendBtn" class="btn btn-primary" style="width:100%;justify-content:center;">Изпрати ✉️</button>
         <div id="sendStatus" class="send-status" hidden></div>
         <p class="muted" style="font-size:.82rem;margin-top:.85rem;text-align:center;line-height:1.5;">
-          Съобщението се изпраща директно на <b>kapachkizabudeshte_vratsa@abv.bg</b> — без пренасочване към друга страница.
+          Съобщенията се препращат до <b>kapachkizabudeshte_vratsa@abv.bg</b>.
         </p>
       </form>
 
@@ -85,6 +105,14 @@
   </div>
 </section>
 
+<!-- Скрита статична форма за да я разпознае Netlify build bot -->
+<form name="contact" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="name" />
+  <input type="email" name="email" />
+  <input type="text" name="subject" />
+  <textarea name="message"></textarea>
+</form>
+
 <style>
   .send-status { margin-top: 1rem; padding: 1rem 1.15rem; border-radius: 14px; font-size: .92rem; line-height: 1.55; }
   .send-status.ok  { background: var(--success-soft); color: var(--success-dark); border: 1px solid rgba(129,199,132,.4); }
@@ -93,9 +121,6 @@
 </style>
 
 <script>
-  const TARGET_EMAIL = 'kapachkizabudeshte_vratsa@abv.bg';
-  const ENDPOINT = 'https://formsubmit.co/ajax/' + TARGET_EMAIL;
-
   function setStatus(kind, html){
     const el = document.getElementById('sendStatus');
     el.hidden = false;
@@ -103,57 +128,68 @@
     el.innerHTML = html;
   }
 
+  function encode(data){
+    return Object.keys(data)
+      .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k]))
+      .join('&');
+  }
+
+  function validate(form){
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name)    return 'Моля, въведи името си.';
+    if (!email)   return 'Моля, въведи имейл адрес.';
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!emailRe.test(email)) return 'Моля, въведи валиден имейл адрес.';
+    if (!subject) return 'Моля, попълни темата.';
+    if (message.length < 10) return 'Съобщението трябва да е поне 10 символа.';
+    return null;
+  }
+
   async function submitForm(e){
     e.preventDefault();
+    const form = e.target;
     const btn = document.getElementById('sendBtn');
-    const name    = document.getElementById('name').value.trim();
-    const email   = document.getElementById('email').value.trim();
-    const phone   = document.getElementById('phone').value.trim();
-    const subject = document.getElementById('subject').value;
-    const msg     = document.getElementById('msg').value.trim();
+    const oldLabel = btn.innerHTML;
+
+    const err = validate(form);
+    if (err) { setStatus('err', '⚠️ ' + err); return false; }
 
     btn.disabled = true;
-    const oldLabel = btn.innerHTML;
     btn.innerHTML = 'Изпращане… ⏳';
-    setStatus('loading', 'Изпращаме съобщението ти…');
+    setStatus('loading', 'Изпращане на съобщението…');
 
-    const payload = {
-      name, email, phone: phone || '—',
-      _subject: '[Сайт] ' + subject + ' — ' + name,
-      _template: 'table',
-      _captcha: 'false',
-      message: msg,
-      Тема: subject
+    const data = {
+      'form-name': 'contact',
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      subject: form.subject.value.trim(),
+      message: form.message.value.trim(),
+      'bot-field': form['bot-field'] ? form['bot-field'].value : ''
     };
 
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode(data)
       });
-      const data = await res.json().catch(()=>({}));
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        setStatus('ok', '✅ <b>Съобщението беше изпратено успешно!</b><br/>Ще ти отговорим възможно най-скоро на <b>'+email+'</b>.');
-        document.getElementById('volunteer').reset();
-      } else {
-        setStatus('ok', 'ℹ️ <b>Заявката е приета.</b><br/>При първо изпращане услугата иска еднократно потвърждение — провери входящата поща на <b>'+TARGET_EMAIL+'</b> и кликни линка за активиране. След това всички съобщения ще пристигат директно.');
-      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setStatus('ok', '✅ Благодарим! Вашето запитване беше изпратено успешно. Ще се свържем с Вас възможно най-скоро.');
+      form.reset();
     } catch (err) {
-      setStatus('err', '⚠️ Възникна проблем с изпращането. Опитай отново или ни пиши директно на <a href="mailto:'+TARGET_EMAIL+'">'+TARGET_EMAIL+'</a>.');
+      setStatus('err', '❌ Възникна грешка при изпращането. Моля, опитай отново или ни пиши директно на <b>kapachkizabudeshte_vratsa@abv.bg</b>.');
     } finally {
       btn.disabled = false;
       btn.innerHTML = oldLabel;
     }
     return false;
   }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const map = { '#volunteer': 'Искам да стана доброволец', '#partners': 'Корпоративно партньорство' };
-    const sel = document.getElementById('subject');
-    if (sel && map[location.hash]) sel.value = map[location.hash];
-  });
 </script>
 
 </body>
 </html>
+

@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: 'galeriya.html', label: 'Галерия' },
   { href: 'novini.html', label: 'Новини' },
   { href: 'vaprosi.html', label: 'Въпроси' },
+  { href: 'darenia.html', label: 'Дарения' },
   { href: 'kontakti.html', label: 'Контакти' },
 ];
 
