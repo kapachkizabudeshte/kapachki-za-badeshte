@@ -35,6 +35,7 @@ html.dark {
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; max-width: 100%; }
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', system-ui, sans-serif;
@@ -528,3 +529,61 @@ html.dark .page-kontakti .page-hero { background: linear-gradient(135deg, #0c1e2
 .cta .btn-outline { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); color: #fff; }
 .cta .btn-outline:hover { background: rgba(255,255,255,.25); }
 .cta .btn-white { background: #fff; color: var(--brand); }
+
+/* ═════ Мобилни корекции — предотвратяване на overflow ═════ */
+@media (max-width: 767px) {
+  section { padding: 3.5rem 0; }
+  .container { padding: 0 1rem; }
+
+  /* Hero + декоративни елементи не бива да излизат извън екрана */
+  .hero { padding-top: 6rem; padding-bottom: 2rem; overflow: hidden; }
+  .hero-blob { width: 220px; height: 220px; filter: blur(60px); }
+  .hero-blob.b1 { top: -60px; left: -60px; }
+  .hero-blob.b2 { top: 120px; right: -60px; }
+  .hero h1 { font-size: 2rem; }
+  .hero p.lead { font-size: .98rem; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 100%; }
+  .hero-stat { padding: .65rem .3rem; }
+  .hero-stat b { font-size: 1.15rem; }
+  .hero-stat span { font-size: .68rem; }
+
+  /* Page hero */
+  .page-hero { padding: 6rem 0 2rem; }
+  .page-hero h1 { font-size: 1.9rem; }
+  .page-hero p { font-size: .98rem; }
+  .page-hero::before, .page-hero::after { width: 180px; height: 180px; filter: blur(70px); }
+
+  /* Сърцата watermark — намаляват и се държат вътре в контейнера */
+  .heart-watermark { max-width: 180px !important; height: auto !important; }
+
+  /* Логото не бива да е огромно на мобилен */
+  .logo-img { width: 58px; height: 52px; }
+  .logo-text b { font-size: .95rem; }
+  .logo-text span { font-size: .72rem; }
+  .nav { padding: .55rem 0; }
+
+  /* Форма и карти */
+  .form-card { padding: 1.25rem; border-radius: 20px; }
+  .card { padding: 1.25rem; border-radius: 20px; }
+  .section-head { margin-bottom: 2rem; }
+  .section-head h2 { font-size: 1.6rem; }
+
+  /* CTA */
+  .cta { padding: 2rem 1.25rem; border-radius: 24px; }
+  .cta h2 { font-size: 1.5rem; }
+
+  /* Лайтбокс бутони по-малки */
+  .lightbox { padding: 1rem; }
+  .lightbox-close, .lightbox-prev, .lightbox-next { width: 40px; height: 40px; font-size: 1.1rem; }
+  .lightbox-close { top: .75rem; right: .75rem; }
+  .lightbox-prev { left: .5rem; }
+  .lightbox-next { right: .5rem; }
+
+  /* Големите декоративни цифри/въпросителни на hero */
+  .page-inicziativa .page-hero .container::before { font-size: 7rem; right: -20px; top: -20px; }
+  .page-vaprosi .page-hero .container::before { font-size: 5rem; }
+  .page-vaprosi .page-hero .container::after { font-size: 4rem; }
+}
+
+/* Всички изображения — никога да не преливат хоризонтално */
+img { max-width: 100%; height: auto; }

@@ -29,9 +29,6 @@ function renderNav() {
         </a>
         <nav class="nav-links">${links}</nav>
         <div class="nav-actions">
-          <button class="icon-btn" onclick="toggleDark()" aria-label="Тема">
-            <svg id="ico-theme" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
           <button class="icon-btn mobile-btn" onclick="toggleMenu()" aria-label="Меню">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
@@ -91,10 +88,7 @@ function renderFooter() {
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 
-function toggleDark() {
-  document.documentElement.classList.toggle('dark');
-  localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-}
+function toggleDark() { /* dark mode disabled */ }
 function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
 
 function initReveal() {
@@ -132,12 +126,10 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 3500);
 }
 
-// Init theme early
+// Force light theme only
 (function () {
-  const stored = localStorage.getItem('theme');
-  if (stored === 'dark' || (!stored && matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-  }
+  try { localStorage.removeItem('theme'); } catch(e) {}
+  document.documentElement.classList.remove('dark');
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
